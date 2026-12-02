@@ -1,5 +1,5 @@
 import { createHashRouter } from "react-router";
-import { Dashboard } from "@/pages";
+import { Dashboard } from "@/components/pages";
 
 export const routerPath = createHashRouter([
   {

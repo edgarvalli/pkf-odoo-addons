@@ -4,12 +4,7 @@ from num2words import num2words
 import base64, io, qrcode, zipfile
 from odoo.orm.environments import Environment
 from odoo.modules.module import get_module_path
-from typing import TYPE_CHECKING, TypedDict, List
-
-if TYPE_CHECKING:
-    from ev_contpaqi.types.comprobanate_type import NominaRow
-else:
-    from odoo.addons.ev_contpaqi.types.comprobanate_type import NominaRow
+from typing import TYPE_CHECKING, TypedDict, List, Dict
 
 
 class OdooEnv:
@@ -22,7 +17,7 @@ class ComprobanteContext(TypedDict):
     logo_pkf: str
     image_qr: str
     importe_letra: str
-    doc: NominaRow
+    doc: Dict
     o: OdooEnv
 
 

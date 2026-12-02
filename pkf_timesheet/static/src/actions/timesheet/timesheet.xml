@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<templates xml:space="preserve">
-    <t t-name="pkf_control_tiempos.TimeSheet">
-        <div id="react-app"></div>
-        <script src="/pkf_timesheet/static/lib/timesheet_build.js"></script>
-    </t>
-</templates>

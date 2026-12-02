@@ -1,1 +1,3 @@
 from .hr_expense import HrExpenseRepository
+from .timesheet_entry import TimesheetEntryRepository
+from .timesheet_project import TimesheetProjectRepository

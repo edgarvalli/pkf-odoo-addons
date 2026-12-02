@@ -1,11 +1,6 @@
 from dataclasses import dataclass
 from odoo.orm.environments import Environment
-from typing import Optional, TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from ev_contpaqi.types.empleado_type import EmpleadoDict
-else:
-    from odoo.addons.ev_contpaqi.types.empleado_type import EmpleadoDict
+from typing import Optional, TYPE_CHECKING, Dict
 
 
 @dataclass
@@ -22,7 +17,7 @@ class Empleado:
 
         return euser.ev_idempleado
 
-    def _get_data_empleado(self) -> EmpleadoDict:
+    def _get_data_empleado(self) -> Dict:
         try:
             idempleado = self._get_id_contpaqi()
             empleado = self.env["ev.contpaqi.nominas"].buscar_empleado_id(idempleado)

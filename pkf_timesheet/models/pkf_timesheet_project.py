@@ -2,8 +2,8 @@ import logging
 from odoo import fields, models, api, _
 from ..domain import DatePeriod
 from ..services import TimesheetProject
-from ..repositories import HrExpenseRepository
-from ..services.timesheet_project.repositories import TimesheetProjectRepository
+from ..utils.employee import get_subordinates
+from ..repositories import HrExpenseRepository, TimesheetProjectRepository
 
 _logger = logging.getLogger(__name__)
 
@@ -185,11 +185,7 @@ class PKFTimeSheetProject(models.Model):
 
         # Para Many2many en onchange, es mejor asignar directamente el recordset
         # o usar el comando (6, 0, ids)
-        subordinates = (
-            self.env["hr.employee"]
-            .sudo()
-            .search([("parent_id", "=", self.manager_id.id)])
-        )
+        subordinates = get_subordinates(self.sudo().env)
         if subordinates:
             self.assigned_user_ids = subordinates
 
